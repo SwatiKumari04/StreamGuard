@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SentinelStream — Real-Time Fraud Detection</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header>
+  <h1>Stream<span>Guard</span></h1>
+  <div class="sub">Real-time fraud detection</div>
+  <div class="spacer"></div>
+  <div class="sub"><span class="dot" id="dot"></span><span id="conn">disconnected</span></div>
+  <button id="toggle" class="primary">Start live stream</button>
+  <button id="sim">Run 2000-txn benchmark</button>
+</header>
+
+<main>
+  <div class="grid tiles">
+    <div class="tile"><div class="label">Processed</div><div class="value" id="t_proc">0</div></div>
+    <div class="tile"><div class="label">Blocked</div><div class="value bad" id="t_block">0</div></div>
+    <div class="tile"><div class="label">Review</div><div class="value warn" id="t_review">0</div></div>
+    <div class="tile"><div class="label">Latency / txn</div><div class="value" id="t_lat">—</div></div>
+    <div class="tile"><div class="label">Throughput</div><div class="value" id="t_tps">—</div></div>
+    <div class="tile"><div class="label">Linked entities</div><div class="value" id="t_ent">0</div></div>
+  </div>
+
+  <div class="grid cols">
+    <section class="panel">
+      <h2>Live decision feed</h2>
+      <div class="scroll"><table>
+        <thead><tr><th>Card</th><th>Merchant</th><th class="r">Amount</th><th>Risk</th><th>Verdict</th></tr></thead>
+        <tbody id="feed"><tr><td colspan="5" class="empty">Press “Start live stream”.</td></tr></tbody>
+      </table></div>
+    </section>
+
+    <section class="panel">
+      <h2>Top-K riskiest (min-heap, K = 25)</h2>
+      <div class="scroll"><table>
+        <thead><tr><th>Risk</th><th>Card</th><th>Why</th></tr></thead>
+        <tbody id="alerts"><tr><td colspan="3" class="empty">No alerts yet.</td></tr></tbody>
+      </table></div>
+    </section>
+  </div>
+
+  <div class="grid cols mt">
+    <section class="panel">
+      <h2>Data structures — live internals</h2>
+      <div class="grid ds-grid" id="ds"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Fraud rings (Union-Find components)</h2>
+      <div class="scroll" id="rings"><div class="empty">No clusters detected yet.</div></div>
+    </section>
+  </div>
+
+  <section class="panel mt">
+    <h2>Benchmark — precision / recall against planted ground truth</h2>
+    <div id="simOut">Press “Run 2000-txn benchmark” to score a labelled stream.</div>
+  </section>
+</main>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

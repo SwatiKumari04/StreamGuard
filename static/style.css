@@ -1,0 +1,79 @@
+:root{
+  --bg:#0b0f17; --panel:#121826; --panel2:#161d2e; --line:#243049;
+  --text:#e6ecf7; --muted:#8b9ab5; --accent:#4da3ff;
+  --ok:#2ecc8f; --warn:#f5b301; --bad:#ff5c5c;
+  --mono:'SF Mono',ui-monospace,'Cascadia Mono','Roboto Mono',Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-size:14px;
+     font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
+
+header{display:flex;align-items:center;gap:16px;padding:16px 24px;position:sticky;top:0;
+       z-index:10;background:var(--panel);border-bottom:1px solid var(--line)}
+header h1{font-size:17px;margin:0;letter-spacing:.3px}
+header h1 span{color:var(--accent)}
+.sub{color:var(--muted);font-size:12px}
+.spacer{flex:1}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--bad);display:inline-block;margin-right:6px}
+.dot.live{background:var(--ok);animation:pulse 1.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(46,204,143,.7)}70%{box-shadow:0 0 0 8px transparent}}
+
+button{background:var(--panel2);color:var(--text);border:1px solid var(--line);
+       padding:7px 13px;border-radius:6px;cursor:pointer;font-size:13px}
+button:hover{border-color:var(--accent);color:var(--accent)}
+button.primary{background:var(--accent);border-color:var(--accent);color:#04121f;font-weight:600}
+button.primary:hover{opacity:.9;color:#04121f}
+
+main{padding:20px 24px 60px;max-width:1500px;margin:0 auto}
+.grid{display:grid;gap:14px}
+.mt{margin-top:14px}
+.tiles{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:16px}
+.cols{grid-template-columns:1.35fr 1fr}
+@media(max-width:1100px){.cols{grid-template-columns:1fr}}
+
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.tile .label{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.7px}
+.tile .value{font-size:24px;font-weight:600;margin-top:6px;font-family:var(--mono)}
+.value.bad{color:var(--bad)} .value.warn{color:var(--warn)}
+
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.panel h2{margin:0;padding:12px 16px;font-size:13px;font-weight:600;color:var(--muted);
+          text-transform:uppercase;letter-spacing:.7px;border-bottom:1px solid var(--line)}
+.scroll{max-height:430px;overflow:auto}
+
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{position:sticky;top:0;background:var(--panel2);color:var(--muted);font-weight:500;
+   text-align:left;padding:8px 12px;font-size:11px;text-transform:uppercase;letter-spacing:.5px}
+td{padding:8px 12px;border-top:1px solid var(--line);vertical-align:top}
+td.r,th.r{text-align:right}
+tbody tr:hover{background:var(--panel2)}
+
+.mono{font-family:var(--mono);font-size:12px}
+.pill{display:inline-block;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:600}
+.ALLOW{background:rgba(46,204,143,.13);color:var(--ok)}
+.REVIEW{background:rgba(245,179,1,.13);color:var(--warn)}
+.BLOCK{background:rgba(255,92,92,.13);color:var(--bad)}
+.bar{height:5px;width:70px;margin-top:5px;border-radius:3px;background:var(--panel2);overflow:hidden}
+.bar>i{display:block;height:100%}
+.reasons{color:var(--muted);font-size:11.5px;line-height:1.5;margin-top:3px}
+.code{color:var(--accent);font-family:var(--mono);font-size:11px}
+
+.ds-grid{grid-template-columns:repeat(auto-fit,minmax(240px,1fr));padding:14px}
+.ds{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.ds h3{margin:0 0 4px;font-size:13px}
+.ds .cx{color:var(--accent);font-family:var(--mono);font-size:11px}
+.kv{display:flex;justify-content:space-between;padding:3px 0;margin-top:5px;font-size:12px;
+    border-top:1px dashed rgba(255,255,255,.05)}
+.kv span:first-child{color:var(--muted)}
+.kv span:last-child{font-family:var(--mono)}
+
+.ring{padding:10px 16px;border-top:1px solid var(--line)}
+.ring .hdr{display:flex;justify-content:space-between;margin-bottom:5px}
+.tag{display:inline-block;margin:2px 3px 0 0;padding:1px 6px;border-radius:4px;
+     background:var(--panel2);border:1px solid var(--line);font-family:var(--mono);font-size:10.5px}
+
+.empty{padding:26px;text-align:center;color:var(--muted);font-size:13px}
+#simOut{padding:12px 16px;font-family:var(--mono);font-size:12px;color:var(--muted);
+        white-space:pre-wrap;line-height:1.7}
+.flash{animation:flash .7s ease-out}
+@keyframes flash{from{background:rgba(77,163,255,.16)}to{background:transparent}}

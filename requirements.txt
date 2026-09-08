@@ -1,0 +1,9 @@
+# StreamGuard — runtime dependencies
+#
+# Deliberately minimal. Every algorithm in this project (all seven data
+# structures AND the isolation forest) is implemented from scratch in
+# sentinel/ds and sentinel/engine — no numpy, no pandas, no scikit-learn.
+# These two packages exist only to serve HTTP and WebSocket traffic.
+
+fastapi>=0.110
+uvicorn[standard]>=0.27
